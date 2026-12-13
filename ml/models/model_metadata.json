@@ -1,0 +1,143 @@
+{
+  "model_type": "TF-IDF + LogisticRegression",
+  "dataset_path": "ml/data/processed/upi_scam_dataset.jsonl",
+  "dataset_sha256_prefix": "2e42753bc7308197",
+  "random_seed": 42,
+  "selected_config": {
+    "feature_mode": "combined",
+    "class_weight": "balanced",
+    "C": 2.0,
+    "val_f1": 0.9899,
+    "val_precision": 0.9984,
+    "val_recall": 0.9815,
+    "convergence_warnings": 0
+  },
+  "selected_threshold": 0.45,
+  "total_convergence_warnings": 0,
+  "splits": {
+    "train": {
+      "count": 16135,
+      "unique_groups": 14331,
+      "labels": {
+        "legitimate": 12130,
+        "scam": 4005
+      },
+      "languages": {
+        "en": 15682,
+        "hinglish": 106,
+        "hi": 337,
+        "mixed": 2,
+        "mr": 8
+      },
+      "synthetic": 65,
+      "real": 16070
+    },
+    "val": {
+      "count": 3262,
+      "unique_groups": 3061,
+      "labels": {
+        "legitimate": 2613,
+        "scam": 649
+      },
+      "languages": {
+        "en": 3183,
+        "hinglish": 18,
+        "hi": 61
+      },
+      "synthetic": 0,
+      "real": 3262
+    },
+    "test": {
+      "count": 3612,
+      "unique_groups": 3060,
+      "labels": {
+        "legitimate": 2589,
+        "scam": 1023
+      },
+      "languages": {
+        "en": 3535,
+        "hi": 62,
+        "hinglish": 15
+      },
+      "synthetic": 0,
+      "real": 3612
+    }
+  },
+  "validation_threshold_sweep": [
+    {
+      "threshold": 0.3,
+      "scam_recall": 0.9877,
+      "scam_precision": 0.9907,
+      "f1": 0.9892,
+      "fpr": 0.0023,
+      "fnr": 0.0123
+    },
+    {
+      "threshold": 0.35,
+      "scam_recall": 0.9861,
+      "scam_precision": 0.9922,
+      "f1": 0.9892,
+      "fpr": 0.0019,
+      "fnr": 0.0139
+    },
+    {
+      "threshold": 0.4,
+      "scam_recall": 0.9861,
+      "scam_precision": 0.9953,
+      "f1": 0.9907,
+      "fpr": 0.0011,
+      "fnr": 0.0139
+    },
+    {
+      "threshold": 0.45,
+      "scam_recall": 0.9846,
+      "scam_precision": 0.9984,
+      "f1": 0.9915,
+      "fpr": 0.0004,
+      "fnr": 0.0154
+    },
+    {
+      "threshold": 0.5,
+      "scam_recall": 0.9815,
+      "scam_precision": 0.9984,
+      "f1": 0.9899,
+      "fpr": 0.0004,
+      "fnr": 0.0185
+    },
+    {
+      "threshold": 0.55,
+      "scam_recall": 0.9815,
+      "scam_precision": 0.9984,
+      "f1": 0.9899,
+      "fpr": 0.0004,
+      "fnr": 0.0185
+    },
+    {
+      "threshold": 0.6,
+      "scam_recall": 0.9769,
+      "scam_precision": 0.9984,
+      "f1": 0.9875,
+      "fpr": 0.0004,
+      "fnr": 0.0231
+    }
+  ],
+  "saved_at_utc": "2026-12-10T09:26:15.016076+00:00",
+  "python_version": "3.14.6",
+  "sklearn_version": "1.9.1",
+  "label_mapping": {
+    "legitimate": 0,
+    "scam": 1
+  },
+  "score_disclaimer": "Model score is an uncalibrated Logistic Regression decision probability estimate, not a guaranteed real-world probability.",
+  "test_metrics": {
+    "test_count": 3612,
+    "accuracy": 0.9967,
+    "scam_precision": 0.9941,
+    "scam_recall": 0.9941,
+    "scam_f1": 0.9941,
+    "tp": 1017,
+    "tn": 2583,
+    "fp": 6,
+    "fn": 6
+  }
+}

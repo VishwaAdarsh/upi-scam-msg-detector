@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.UPIScamShield" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#3B0A0E</item>
+        <item name="android:navigationBarColor">#F8F0E6</item>
+    </style>
+</resources>

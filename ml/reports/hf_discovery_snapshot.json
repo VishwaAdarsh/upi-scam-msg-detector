@@ -1,0 +1,533 @@
+[
+  {
+    "repo": "karanverma19/Indian_Multilingual_Scam_Message_Dataset",
+    "accessible": true,
+    "license": "apache-2.0",
+    "tags": [
+      "license:apache-2.0",
+      "size_categories:n<1K",
+      "format:csv",
+      "modality:text",
+      "library:datasets",
+      "library:pandas",
+      "library:polars",
+      "library:mlcroissant",
+      "region:us"
+    ],
+    "files": [
+      {
+        "name": ".gitattributes",
+        "size": null
+      },
+      {
+        "name": "README.md",
+        "size": null
+      },
+      {
+        "name": "ultra_premium_scam_dataset.csv",
+        "size": null
+      }
+    ],
+    "configs": {
+      "default": {
+        "features": [
+          "message",
+          "label",
+          "reason",
+          "domain",
+          "language"
+        ],
+        "splits": {
+          "train": 120
+        },
+        "download_size": 15984,
+        "dataset_size": 17504
+      }
+    },
+    "sample_rows": [
+      {
+        "message": "आपका बैंक खाता सत्यापन लंबित है, कृपया तुरंत अपडेट करें jaldi kare",
+        "label": "scam",
+        "reason": "Urgency, reward or suspicious instruction",
+        "domain": "ecommerce",
+        "language": "Hindi"
+      },
+      {
+        "message": "Your order has been shipped and will arrive tomorrow please act now",
+        "label": "legit",
+        "reason": "Normal transactional message",
+        "domain": "telecom",
+        "language": "English"
+      },
+      {
+        "message": "Aapka parcel customs me atka hai, ₹35 pay karke release kare please act now",
+        "label": "scam",
+        "reason": "Urgency, reward or suspicious instruction",
+        "domain": "telecom",
+        "language": "Hinglish"
+      },
+      {
+        "message": "Your payment of ₹899 has been received jaldi kare",
+        "label": "legit",
+        "reason": "Normal transactional message",
+        "domain": "government",
+        "language": "English"
+      },
+      {
+        "message": "आपका KYC पूरा नहीं है, तुरंत अपडेट करें jaldi kare",
+        "label": "scam",
+        "reason": "Urgency, reward or suspicious instruction",
+        "domain": "finance",
+        "language": "Hindi"
+      }
+    ]
+  },
+  {
+    "repo": "CloveAI/india-spam-sms",
+    "accessible": true,
+    "license": "mit",
+    "tags": [
+      "license:mit",
+      "size_categories:10K<n<100K",
+      "format:parquet",
+      "modality:text",
+      "library:datasets",
+      "library:pandas",
+      "library:polars",
+      "library:mlcroissant",
+      "region:us"
+    ],
+    "files": [
+      {
+        "name": ".gitattributes",
+        "size": null
+      },
+      {
+        "name": "README.md",
+        "size": null
+      },
+      {
+        "name": "data/train-00000-of-00001.parquet",
+        "size": null
+      }
+    ],
+    "configs": {
+      "default": {
+        "features": [
+          "text",
+          "label"
+        ],
+        "splits": {
+          "train": 20010
+        },
+        "download_size": 572091,
+        "dataset_size": 1662092
+      }
+    },
+    "sample_rows": [
+      {
+        "text": "Aadhaar: Your update request 2588 has been approved.",
+        "label": 0
+      },
+      {
+        "text": "Hi Chatura, are we meeting today at Bulandshahr?",
+        "label": 0
+      },
+      {
+        "text": "Vi: Your recharge of INR 2GB/day for 396 is successful. Balance: INR 337",
+        "label": 0
+      },
+      {
+        "text": "Myntra: Exclusive 70% discount for you only! Shop now: http://myntra-fashion507.in",
+        "label": 1
+      },
+      {
+        "text": "Hi Akshay, are we meeting today at Morena?",
+        "label": 0
+      }
+    ]
+  },
+  {
+    "repo": "harshlimkar/Indian_Cyber_Scam_PhoneCall_Hinglish_Dataset",
+    "accessible": true,
+    "license": "apache-2.0",
+    "tags": [
+      "task_categories:text-classification",
+      "language:hi",
+      "language:en",
+      "license:apache-2.0",
+      "size_categories:10K<n<100K",
+      "format:csv",
+      "modality:tabular",
+      "modality:text",
+      "library:datasets",
+      "library:pandas",
+      "library:polars",
+      "library:mlcroissant",
+      "region:us",
+      "hinglish",
+      "fraud-detection",
+      "cybercrime"
+    ],
+    "files": [
+      {
+        "name": ".gitattributes",
+        "size": null
+      },
+      {
+        "name": "India_Cyber_Scam_Hinglish_Dataset.csv",
+        "size": null
+      },
+      {
+        "name": "README.md",
+        "size": null
+      }
+    ],
+    "configs": {
+      "default": {
+        "features": [
+          "text",
+          "label",
+          "scam_category",
+          "caller_type",
+          "audio_duration",
+          "urgency_level",
+          "contains_blackmail",
+          "language_style"
+        ],
+        "splits": {
+          "train": 10000
+        },
+        "download_size": null,
+        "dataset_size": 1524010
+      }
+    },
+    "sample_rows": [
+      {
+        "text": "Hello ji Beta ghar aa gaya hoon, darwaza khol do.",
+        "label": 0,
+        "scam_category": "none",
+        "caller_type": "family",
+        "audio_duration": 34,
+        "urgency_level": "low",
+        "contains_blackmail": false,
+        "language_style": "hinglish"
+      },
+      {
+        "text": "Namaste ma'am Project ka review meeting kal 4 baje hai kya?",
+        "label": 0,
+        "scam_category": "none",
+        "caller_type": "delivery_agent",
+        "audio_duration": 54,
+        "urgency_level": "low",
+        "contains_blackmail": false,
+        "language_style": "hinglish"
+      },
+      {
+        "text": "Ji namaskar Aapka KYC pending hai. Account 2 ghante mein block ho jayega. OTP share kijiye.",
+        "label": 1,
+        "scam_category": "relative",
+        "caller_type": "other_scammer",
+        "audio_duration": 92,
+        "urgency_level": "medium",
+        "contains_blackmail": false,
+        "language_style": "hinglish"
+      },
+      {
+        "text": "Ji namaskar Doctor appointment kal 9 baje hai, fasting rehna.",
+        "label": 0,
+        "scam_category": "none",
+        "caller_type": "delivery_agent",
+        "audio_duration": 47,
+        "urgency_level": "low",
+        "contains_blackmail": false,
+        "language_style": "hinglish"
+      },
+      {
+        "text": "Special Investigation Team se bol raha hoon. Amazon se bol raha hoon. Aapka parcel hold hai, clearance charge ₹499 dena hoga.",
+        "label": 1,
+        "scam_category": "bank_kyc",
+        "caller_type": "bank_scammer",
+        "audio_duration": 74,
+        "urgency_level": "medium",
+        "contains_blackmail": false,
+        "language_style": "hinglish"
+      }
+    ]
+  },
+  {
+    "repo": "sidzzz07/scamshield-dataset",
+    "accessible": true,
+    "license": "mit",
+    "tags": [
+      "task_categories:text-classification",
+      "task_ids:multi-class-classification",
+      "task_ids:multi-label-classification",
+      "annotations_creators:machine-generated",
+      "annotations_creators:expert-annotated",
+      "language_creators:crowdsourced,datasets",
+      "language_creators:machine-generated",
+      "multilinguality:multilingual",
+      "language:en",
+      "language:hi",
+      "license:mit",
+      "size_categories:10K<n<100K",
+      "format:json",
+      "modality:text",
+      "library:datasets",
+      "library:pandas",
+      "library:polars",
+      "library:mlcroissant",
+      "region:us",
+      "cybersecurity",
+      "scam-detection",
+      "smishing",
+      "social-engineering",
+      "hinglish",
+      "fraud-detection"
+    ],
+    "files": [
+      {
+        "name": ".gitattributes",
+        "size": null
+      },
+      {
+        "name": "README.md",
+        "size": null
+      },
+      {
+        "name": "test.jsonl",
+        "size": null
+      },
+      {
+        "name": "train.jsonl",
+        "size": null
+      },
+      {
+        "name": "val.jsonl",
+        "size": null
+      }
+    ],
+    "configs": {
+      "default": {
+        "features": [
+          "id",
+          "text",
+          "language",
+          "source_dataset",
+          "is_scam",
+          "head1_social_engineering",
+          "head2_scam_intent",
+          "split_group",
+          "metadata"
+        ],
+        "splits": {
+          "train": 69286,
+          "validation": 8192,
+          "test": 8202
+        },
+        "download_size": null,
+        "dataset_size": 21963647
+      }
+    },
+    "sample_rows": [
+      {
+        "id": "real_051067",
+        "text": "Oh so you were late?? I went aye also, dun rmb being stuck in a jamleh! Haha sian I just got this sms! We were asking lkh our test date:P",
+        "language": "English",
+        "source_dataset": "Smishing_Dataset",
+        "is_scam": 0,
+        "head1_social_engineering": {
+          "urgency": 0,
+          "fear": 0,
+          "authority_impersonation": 0,
+          "reward_bait": 0,
+          "financial_pressure": 0
+        },
+        "head2_scam_intent": "Legitimate / Benign",
+        "split_group": "real_smishing_dataset",
+        "metadata": {
+          "has_url": false,
+          "has_phone": false,
+          "has_otp": false,
+          "has_upi": false,
+          "has_amount": false
+        }
+      },
+      {
+        "id": "real_074028",
+        "text": "?? Gd night, sleep well!",
+        "language": "English",
+        "source_dataset": "Smishing_Dataset",
+        "is_scam": 0,
+        "head1_social_engineering": {
+          "urgency": 0,
+          "fear": 0,
+          "authority_impersonation": 0,
+          "reward_bait": 0,
+          "financial_pressure": 0
+        },
+        "head2_scam_intent": "Legitimate / Benign",
+        "split_group": "real_smishing_dataset",
+        "metadata": {
+          "has_url": false,
+          "has_phone": false,
+          "has_otp": false,
+          "has_upi": false,
+          "has_amount": false
+        }
+      },
+      {
+        "id": "real_074336",
+        "text": "It wo n't be long until you receive your Mand order To update your delivery preference click here www.yodel.co.uk/tracking/ JDO0022",
+        "language": "English",
+        "source_dataset": "Smishing_Dataset",
+        "is_scam": 1,
+        "head1_social_engineering": {
+          "urgency": 0,
+          "fear": 0,
+          "authority_impersonation": 0,
+          "reward_bait": 0,
+          "financial_pressure": 0
+        },
+        "head2_scam_intent": "Courier Scam",
+        "split_group": "real_smishing_dataset",
+        "metadata": {
+          "has_url": true,
+          "has_phone": false,
+          "has_otp": false,
+          "has_upi": false,
+          "has_amount": false
+        }
+      },
+      {
+        "id": "real_033886",
+        "text": "Which is now right.",
+        "language": "English",
+        "source_dataset": "Smishing_Dataset",
+        "is_scam": 0,
+        "head1_social_engineering": {
+          "urgency": 0,
+          "fear": 0,
+          "authority_impersonation": 0,
+          "reward_bait": 0,
+          "financial_pressure": 0
+        },
+        "head2_scam_intent": "Legitimate / Benign",
+        "split_group": "real_smishing_dataset",
+        "metadata": {
+          "has_url": false,
+          "has_phone": false,
+          "has_otp": false,
+          "has_upi": false,
+          "has_amount": false
+        }
+      },
+      {
+        "id": "real_001118",
+        "text": "I'm not driving... Raining! Then i'll get caught at e mrt station lor.",
+        "language": "English",
+        "source_dataset": "UCI_SMS_Spam",
+        "is_scam": 0,
+        "head1_social_engineering": {
+          "urgency": 0,
+          "fear": 0,
+          "authority_impersonation": 0,
+          "reward_bait": 0,
+          "financial_pressure": 0
+        },
+        "head2_scam_intent": "Legitimate / Benign",
+        "split_group": "real_uci_sms_spam",
+        "metadata": {
+          "has_url": false,
+          "has_phone": false,
+          "has_otp": false,
+          "has_upi": false,
+          "has_amount": false
+        }
+      }
+    ]
+  },
+  {
+    "repo": "CloveAI/india-scam-spam-dataset",
+    "accessible": false,
+    "error": "HTTP Error 401: Unauthorized"
+  },
+  {
+    "repo": "bolewara/hinglish-scam-text-dataset",
+    "accessible": true,
+    "license": "cc-by-4.0",
+    "tags": [
+      "task_categories:text-classification",
+      "language:en",
+      "language:hi",
+      "license:cc-by-4.0",
+      "size_categories:1K<n<10K",
+      "format:json",
+      "modality:text",
+      "library:datasets",
+      "library:pandas",
+      "library:polars",
+      "library:mlcroissant",
+      "region:us"
+    ],
+    "files": [
+      {
+        "name": ".gitattributes",
+        "size": null
+      },
+      {
+        "name": "README.md",
+        "size": null
+      },
+      {
+        "name": "data.json",
+        "size": null
+      }
+    ],
+    "configs": {
+      "default": {
+        "features": [
+          "rows"
+        ],
+        "splits": {
+          "train": 3787
+        },
+        "download_size": null,
+        "dataset_size": 373953
+      }
+    },
+    "sample_rows": [
+      {
+        "rows": {
+          "text": "Lol u still feeling sick?",
+          "label": 0
+        }
+      },
+      {
+        "rows": {
+          "text": "Merry Christmas to you too babe, i love ya *kisses*",
+          "label": 0
+        }
+      },
+      {
+        "rows": {
+          "text": "Thx. All will be well in a few months",
+          "label": 0
+        }
+      },
+      {
+        "rows": {
+          "text": "\"Hi darlin did youPhone me? Im atHome if youwanna chat.\"",
+          "label": 0
+        }
+      },
+      {
+        "rows": {
+          "text": "SPJanuary Male Sale! Hot Gay chat now cheaper, call 08709222922. National rate from 1.5p/min cheap to 7.8p/min peak! To stop texts call 08712460324 (10p/min)",
+          "label": 1
+        }
+      }
+    ]
+  }
+]

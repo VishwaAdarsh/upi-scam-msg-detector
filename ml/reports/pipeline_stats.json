@@ -1,0 +1,23 @@
+{
+  "ingest": {
+    "raw_total": 24794,
+    "empty_removed": 0
+  },
+  "deduplication": {
+    "input_count": 24794,
+    "exact_duplicates_removed": 1765,
+    "unique_count": 23029,
+    "near_duplicate_links": 131530
+  },
+  "validation": {
+    "total_checked": 23029,
+    "clean_count": 23009,
+    "review_count": 20,
+    "advisory_mismatch": 0,
+    "short_ambiguous": 20
+  },
+  "schema_errors_count": 0,
+  "processed_count": 23009,
+  "review_count": 20,
+  "real_eval_candidates_count": 22944
+}

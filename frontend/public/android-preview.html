@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPI Scam Shield — Android App Mode Preview</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 sm:p-6 m-0">
+  <div class="max-w-4xl mx-auto space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+      <div>
+        <h1 class="text-lg font-bold text-[var(--foreground)]">UPI Scam Shield — Android App Mode</h1>
+        <p class="text-xs text-[var(--muted-foreground)]">Interactive preview of the Stitch Warm Beige &amp; Crimson-Red Kotlin/Compose app in <code>android/</code></p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs text-[var(--muted-foreground)]">Language:</span>
+        <button onclick="setLang('en')" id="lang-en" class="px-3 py-1 rounded-full text-xs font-semibold">English</button>
+        <button onclick="setLang('hi')" id="lang-hi" class="px-3 py-1 rounded-full text-xs font-semibold">हिंदी</button>
+        <button onclick="setLang('mr')" id="lang-mr" class="px-3 py-1 rounded-full text-xs font-semibold">मराठी</button>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-6 items-start">
+      <div class="md:col-span-5 space-y-3">
+        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 space-y-2.5">
+          <p class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">App Mode Scenarios</p>
+          <button onclick="setView('app')" id="btn-app" class="w-full text-left px-3.5 py-2.5 rounded-lg border text-xs font-medium transition">
+            1. Android App Home &amp; Risk Graph
+          </button>
+          <button onclick="setView('alert')" id="btn-alert" class="w-full text-left px-3.5 py-2.5 rounded-lg border text-xs font-medium transition">
+            2. Incoming Scam SMS → Heads-Up Alert
+          </button>
+          <button onclick="setView('ignored')" id="btn-ignored" class="w-full text-left px-3.5 py-2.5 rounded-lg border text-xs font-medium transition">
+            3. Casual Chat → Ignored On-Device
+          </button>
+        </div>
+
+        <div id="flow-note" class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 text-xs leading-relaxed text-[var(--muted-foreground)]"></div>
+      </div>
+
+      <!-- Phone Frame -->
+      <div class="md:col-span-7 flex justify-center">
+        <div class="w-[340px] rounded-[36px] border-4 border-[#3B0A0E] bg-[#F8F0E6] text-[#1E1B15] shadow-2xl overflow-hidden">
+          <!-- Status Bar -->
+          <div class="flex items-center justify-between px-5 py-2 text-[11px] font-medium text-[#F8F0E6] bg-[#3B0A0E]">
+            <span>12:48</span>
+            <div class="w-16 h-3.5 rounded-full bg-black/40"></div>
+            <span>5G • 92%</span>
+          </div>
+
+          <div id="phone-screen" class="min-h-[580px] bg-gradient-to-br from-[#F8F0E6] via-[#F2E6D8] to-[#FDE8E4]"></div>
+
+          <div class="flex justify-center py-2.5 bg-[#F2E6D8] border-t border-[#E2D5C5]">
+            <div class="w-24 h-1 rounded-full bg-[#7C766E]"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentLang = 'en';
+    let currentView = 'app';
+
+    const COPY = {
+      en: {
+        subtitle: 'Think Before You Tap',
+        protectedBadge: 'Protected',
+        autoTitle: 'Auto-Scan Notifications',
+        autoStatus: 'Notification Access: Enabled',
+        privacy: 'Privacy: Casual chats are ignored on-device. OTPs, PINs & accounts are masked.',
+        verdict: 'SCAM (HIGH)',
+        source: 'rules+ml',
+        riskTitle: 'Risk Level Indicator',
+        signalTitle: 'Detected Signal Breakdown',
+        flagsTitle: 'Warning Indicators',
+        flags: ['Account blocking threat', 'Urgent KYC update request', 'Shortened link with urgency'],
+        nextTitle: 'Recommended Next Steps',
+        steps: ['Do not click KYC links.', 'Verify inside official bank app.'],
+        call1930: 'Call 1930',
+        alertTitle: '⚠️ Likely UPI Scam Detected',
+        alertBody: 'Account blocking or suspension threat • Urgent KYC update request',
+        alertTap: 'Tap for Safe Next Steps & 1930 Help',
+        incomingApp: 'Messages • Now',
+        incomingText: 'Your UPI account will be blocked within 24 hours. Update KYC immediately at http://bit.ly/kyc-verify',
+        casualApp: 'WhatsApp • Mom',
+        casualText: 'Hey, reached home safely! Call me when free.',
+        casualBadge: 'Ignored on-device by LocalPreFilter — Zero network call made'
+      },
+      hi: {
+        subtitle: 'टैप करने से पहले सोचें',
+        protectedBadge: 'सुरक्षित',
+        autoTitle: 'स्वचालित नोटिफिकेशन स्कैन',
+        autoStatus: 'नोटिफिकेशन अनुमति: सक्रिय',
+        privacy: 'गोपनीयता: सामान्य चैट फोन पर ही अनदेखी की जाती हैं। OTP और PIN मास्क किए जाते हैं।',
+        verdict: 'संभावित स्कैम (उच्च)',
+        source: 'rules+ml',
+        riskTitle: 'जोखिम स्तर संकेतक',
+        signalTitle: 'पाए गए संकेतों का विश्लेषण',
+        flagsTitle: 'चेतावनी संकेत',
+        flags: ['बैंक खाता बंद करने की धमकी', 'तुरंत KYC अपडेट का दबाव', 'जल्दबाज़ी के साथ छोटा लिंक'],
+        nextTitle: 'सुझाए गए अगले कदम',
+        steps: ['KYC लिंक पर क्लिक न करें।', 'आधिकारिक बैंक ऐप से जांच करें।'],
+        call1930: '1930 पर कॉल करें',
+        alertTitle: '⚠️ संभावित UPI स्कैम चेतावनी',
+        alertBody: 'बैंक खाता या UPI बंद करने की धमकी • तुरंत KYC अपडेट का दबाव',
+        alertTap: 'सुरक्षित कदम और 1930 सहायता देखने के लिए टैप करें',
+        incomingApp: 'Messages • अभी',
+        incomingText: 'अंतिम चेतावनी: आपका बैंक खाता बंद हो जाएगा। तुरंत KYC अपडेट करें http://bit.ly/bank-kyc',
+        casualApp: 'WhatsApp • माँ',
+        casualText: 'बेटा, घर पहुँच गई हूँ। फ्री होने पर कॉल करना।',
+        casualBadge: 'LocalPreFilter द्वारा फोन पर ही अनदेखा — कोई नेटवर्क कॉल नहीं'
+      },
+      mr: {
+        subtitle: 'टॅप करण्यापूर्वी विचार करा',
+        protectedBadge: 'संरक्षित',
+        autoTitle: 'स्वयंचलित नोटिफिकेशन तपासणी',
+        autoStatus: 'नोटिफिकेशन परवानगी: सक्रिय',
+        privacy: 'गोपनीयता: सामान्य चॅट फोनवरच दुर्लक्षित केले जातात. OTP आणि PIN मास्क केले जातात.',
+        verdict: 'संभाव्य स्कॅम (उच्च)',
+        source: 'rules+ml',
+        riskTitle: 'धोका पातळी दर्शक',
+        signalTitle: 'आढळलेल्या संकेतांचे विश्लेषण',
+        flagsTitle: 'धोक्याची चिन्हे',
+        flags: ['बँक खाते बंद करण्याची धमकी', 'तातडीने KYC अपडेटची मागणी', 'घाईच्या भाषेसह संशयास्पद लिंक'],
+        nextTitle: 'सुचवलेली पुढील पावले',
+        steps: ['KYC लिंकवर क्लिक करू नका.', 'बँकेच्या अधिकृत अ‍ॅपमध्ये तपासा.'],
+        call1930: '1930 वर कॉल करा',
+        alertTitle: '⚠️ संभाव्य UPI स्कॅम इशारा',
+        alertBody: 'बँक खाते किंवा UPI बंद करण्याची धमकी • तातडीने KYC अपडेट',
+        alertTap: 'सुरक्षित पावले आणि 1930 मदतीसाठी टॅप करा',
+        incomingApp: 'Messages • आता',
+        incomingText: 'तुमचे खाते बंद होणार आहे. लगेच KYC अपडेट करा http://bit.ly/bank-kyc',
+        casualApp: 'WhatsApp • आई',
+        casualText: 'घरी सुखरूप पोहोचले. मोकळा झाल्यावर फोन कर.',
+        casualBadge: 'LocalPreFilter ने फोनवरच दुर्लक्षित केले — कोणताही नेटवर्क कॉल नाही'
+      }
+    };
+
+    function setLang(l) { currentLang = l; render(); }
+    function setView(v) { currentView = v; render(); }
+
+    function render() {
+      const c = COPY[currentLang];
+      ['en', 'hi', 'mr'].forEach(l => {
+        const el = document.getElementById('lang-' + l);
+        el.className = l === currentLang
+          ? 'px-3 py-1 rounded-full text-xs font-semibold bg-[#BA1A1A] text-white'
+          : 'px-3 py-1 rounded-full text-xs font-semibold border border-[var(--border)] text-[var(--muted-foreground)]';
+      });
+      ['app', 'alert', 'ignored'].forEach(v => {
+        const el = document.getElementById('btn-' + v);
+        el.className = v === currentView
+          ? 'w-full text-left px-3.5 py-2.5 rounded-lg border border-[#BA1A1A] bg-[#FFDAD6]/40 text-xs font-semibold text-[var(--foreground)]'
+          : 'w-full text-left px-3.5 py-2.5 rounded-lg border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)]';
+      });
+
+      const screen = document.getElementById('phone-screen');
+      const note = document.getElementById('flow-note');
+
+      const topBar = `
+        <div class="bg-gradient-to-r from-[#3B0A0E] via-[#3B0A0E] to-[#BA1A1A] px-4 py-3 flex items-center justify-between text-[#F8F0E6]">
+          <div>
+            <p class="text-sm font-bold leading-tight">UPI Scam Shield</p>
+            <p class="text-[10px] opacity-85">${c.subtitle}</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F8F0E6] text-[#065F46] text-[10px] font-bold">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#065F46]"></span>${c.protectedBadge}
+          </span>
+        </div>`;
+
+      if (currentView === 'app') {
+        note.innerHTML = '<strong>Android App Mode:</strong> Matches your Stitch Warm Beige &amp; Crimson-Red UI with the live <strong>Risk Level Indicator</strong>, <strong>Signal Breakdown Graph</strong>, Auto-Scan switch, and one-tap <code>1930</code> help.';
+        screen.innerHTML = topBar + `
+          <div class="p-3.5 space-y-3">
+            <div class="rounded-2xl bg-[#FFFDF9] border border-[#E2D5C5] p-3 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-bold text-[#1E1B15]">${c.autoTitle}</p>
+                  <p class="text-[11px] font-semibold text-[#065F46]">${c.autoStatus}</p>
+                </div>
+                <div class="w-9 h-5 rounded-full bg-[#BA1A1A] flex items-center justify-end p-0.5"><div class="w-4 h-4 rounded-full bg-white"></div></div>
+              </div>
+              <p class="text-[11px] text-[#4A463F]">${c.privacy}</p>
+            </div>
+
+            <div class="rounded-2xl bg-[#FFFDF9] border border-[#BA1A1A] p-3 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-[#FFDAD6] text-[#BA1A1A] text-[11px] font-bold">${c.verdict}</span>
+                <span class="text-[10px] font-mono text-[#4A463F]">${c.source}</span>
+              </div>
+
+              <div class="rounded-xl bg-[#F2E6D8] p-2.5 space-y-2">
+                <p class="text-[10px] font-bold uppercase text-[#4A463F]">${c.riskTitle}</p>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div class="h-2 rounded-full bg-[#065F46]"></div>
+                  <div class="h-2 rounded-full bg-[#92400E]"></div>
+                  <div class="h-2 rounded-full bg-[#BA1A1A]"></div>
+                </div>
+                <p class="text-[10px] font-bold uppercase text-[#4A463F] pt-1">${c.signalTitle}</p>
+                <div class="space-y-1 text-[10px]">
+                  <div class="flex justify-between"><span>Suspicious Link</span><span class="font-semibold text-[#BA1A1A]">Detected</span></div>
+                  <div class="h-1 rounded-full bg-[#BA1A1A] w-full"></div>
+                  <div class="flex justify-between"><span>Urgency / Threat</span><span class="font-semibold text-[#BA1A1A]">Detected</span></div>
+                  <div class="h-1 rounded-full bg-[#BA1A1A] w-full"></div>
+                  <div class="flex justify-between"><span>ML Pattern Check</span><span class="font-semibold text-[#BA1A1A]">Detected</span></div>
+                  <div class="h-1 rounded-full bg-[#BA1A1A] w-full"></div>
+                </div>
+              </div>
+
+              <div>
+                <p class="text-[11px] font-bold text-[#1E1B15]">${c.flagsTitle}</p>
+                <ul class="mt-0.5 space-y-0.5 text-[11px] text-[#4A463F]">${c.flags.map(f => `<li>• ${f}</li>`).join('')}</ul>
+              </div>
+              <div class="flex gap-2">
+                <span class="px-3 py-1 rounded-lg bg-[#BA1A1A] text-[11px] font-semibold text-white">${c.call1930}</span>
+                <span class="px-3 py-1 rounded-lg border border-[#E2D5C5] bg-[#F2E6D8] text-[11px] font-semibold text-[#1E1B15]">cybercrime.gov.in</span>
+              </div>
+            </div>
+          </div>`;
+      } else if (currentView === 'alert') {
+        note.innerHTML = '<strong>Heads-Up Alert:</strong> Triggered automatically by <code>ScamNotificationListenerService</code> + <code>ScamAlertNotifier</code> when a suspicious payment SMS or WhatsApp message arrives.';
+        screen.innerHTML = topBar + `
+          <div class="p-3.5 space-y-3">
+            <div class="rounded-2xl border-2 border-[#BA1A1A] bg-[#FFFDF9] p-3.5 shadow-lg space-y-1.5">
+              <div class="flex justify-between text-[11px] font-bold text-[#BA1A1A]">
+                <span>UPI Scam Shield • Alert</span><span>Now</span>
+              </div>
+              <p class="text-sm font-bold text-[#1E1B15]">${c.alertTitle}</p>
+              <p class="text-xs text-[#4A463F]">${c.alertBody}</p>
+              <button onclick="setView('app')" class="text-xs font-bold text-[#BA1A1A] underline">${c.alertTap}</button>
+            </div>
+            <div class="rounded-2xl border border-[#E2D5C5] bg-[#FFFDF9]/80 p-3.5 space-y-1">
+              <div class="flex justify-between text-[11px] text-[#4A463F]"><span>${c.incomingApp}</span><span>VM-BKSCAM</span></div>
+              <p class="text-xs text-[#1E1B15]">${c.incomingText}</p>
+            </div>
+          </div>`;
+      } else {
+        note.innerHTML = '<strong>Privacy Protection:</strong> Ordinary personal messages are ignored locally by <code>LocalPreFilter.shouldScanMessage()</code> with zero backend calls.';
+        screen.innerHTML = topBar + `
+          <div class="p-3.5 space-y-3">
+            <div class="rounded-2xl border border-[#E2D5C5] bg-[#FFFDF9] p-3.5 space-y-1">
+              <div class="flex justify-between text-[11px] text-[#4A463F]"><span>${c.casualApp}</span><span>Now</span></div>
+              <p class="text-xs text-[#1E1B15]">${c.casualText}</p>
+            </div>
+            <div class="rounded-xl border border-[#065F46] bg-[#D1FAE5] p-3 text-xs font-semibold text-[#064E3B]">
+              ✓ ${c.casualBadge}
+            </div>
+          </div>`;
+      }
+    }
+    render();
+  </script>
+</body>
+</html>

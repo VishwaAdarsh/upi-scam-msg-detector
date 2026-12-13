@@ -1,0 +1,10 @@
+{
+  "name": "UPI Scam Shield",
+  "short_name": "Scam Shield",
+  "description": "Multilingual awareness tool to help Indian digital-payment users spot suspicious SMS and WhatsApp messages.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050914",
+  "theme_color": "#050914",
+  "lang": "en"
+}

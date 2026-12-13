@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">UPI Scam Shield</string>
+    <string name="listener_service_name">UPI Scam Shield Auto-Monitor</string>
+</resources>
